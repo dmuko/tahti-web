@@ -1,0 +1,135 @@
+---
+import Base from "../layouts/Base.astro";
+import Waitlist from "../components/Waitlist.astro";
+import BoardMock from "../components/BoardMock.astro";
+import { site } from "../site";
+
+const features = [
+  {
+    title: "Plan the day, deliberately",
+    text: "Everything that asks for your time lands in one inbox. Drag it onto a day, then open and close each day with a short ritual: plan in the morning, shut down in the evening.",
+  },
+  {
+    title: "Give work real time",
+    text: "Timebox tasks straight onto your calendar. Google and iCloud calendars side by side, as many accounts as you have, and Apple Reminders in step.",
+  },
+  {
+    title: "Keyboard-first",
+    text: "Every action is a keystroke away, with a command bar on ⌘K and an optional Vim keymap. The mouse is welcome, never required.",
+  },
+  {
+    title: "Notes next to the plan",
+    text: "Meeting notes, briefings and pages live beside your tasks and projects, linked to the events and projects they're about.",
+  },
+  {
+    title: "Private by default",
+    text: "Your data syncs through your own iCloud. Want more? Tahti Cloud is optional and runs in the EU. No analytics, no ads, no selling data.",
+  },
+  {
+    title: "Open to your AI agents",
+    text: "Claude and other agents can read your plan and suggest tasks over MCP, only with the access you give them. Bring email and Slack in through the agents you already use.",
+  },
+];
+---
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="copy">
+        <p class="eyebrow">A calm daily planner for Mac, iPhone and iPad</p>
+        <h1>{site.tagline}</h1>
+        <p class="lede">
+          Tahti brings your calendar, tasks and notes into one calm place. You choose what gets done on which day,
+          give it real time on the calendar, and close each day on purpose.
+        </p>
+        <Waitlist id="waitlist" />
+      </div>
+      <div class="art">
+        <BoardMock />
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="wrap">
+      <p class="eyebrow">One place for the whole day</p>
+      <h2>Your plan, at your own pace</h2>
+      <div class="grid">
+        {features.map((f) => (
+          <article class="feature">
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="native">
+    <div class="wrap native-grid">
+      <div>
+        <p class="eyebrow">Native, not a web page in a window</p>
+        <h2>Fast because it lives on your device</h2>
+        <p>
+          Tahti is built for Mac, iPhone and iPad with Apple's own tools. It works on your device's copy of the data,
+          so it never waits for a server and keeps working offline. Changes sync in the background.
+        </p>
+        <ul class="ticks">
+          <li>Week board, day timeline and projects on the Mac</li>
+          <li>Widgets, Siri and Shortcuts, and sharing into Tahti on iPhone and iPad</li>
+          <li>Quick capture and what's next in the Mac menu bar</li>
+        </ul>
+      </div>
+      <figure class="name">
+        <img src="/icon.png" alt="The Tahti app icon: three beats in a bar on coral" width="180" height="180" />
+        <figcaption>
+          <strong>Tahti</strong> is Finnish for <em>pace</em>, and for a bar of music.
+          The icon is one bar: a beat you've done, the one you're on, and the next.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="narrow center">
+      <h2>Be among the first</h2>
+      <p>Tahti is in a private beta and comes to the App Store in 2027. Join the waitlist and we'll send you an invite.</p>
+      <div class="center-form"><Waitlist id="waitlist-bottom" /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: 64px 0 40px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(38px, 5.6vw, 62px); }
+  .lede { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+  .features { padding: 72px 0; }
+  .features h2, .native h2, .cta h2 { font-size: clamp(28px, 4vw, 40px); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+  .feature { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 18px; }
+  .feature h3 { font-size: 19px; }
+  .feature p { margin: 0; color: var(--muted); }
+  .native { padding: 56px 0 72px; }
+  .native-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .native p { color: var(--muted); }
+  .ticks { list-style: none; padding: 0; margin: 20px 0 0; }
+  .ticks li { padding-left: 28px; position: relative; margin: 10px 0; }
+  .ticks li::before { content: ""; position: absolute; left: 0; top: 7px; width: 14px; height: 14px; border-radius: 50%; background: var(--soft); border: 2px solid var(--accent); }
+  .name { margin: 0; text-align: center; background: var(--soft); border-radius: 22px; padding: 32px 28px; }
+  .name img { filter: drop-shadow(0 10px 24px rgba(217, 85, 60, 0.28)); }
+  .name figcaption { color: var(--muted); margin-top: 14px; }
+  .name strong { color: var(--text); }
+  .cta { padding: 64px 0 88px; }
+  .center { text-align: center; }
+  .cta p { color: var(--muted); }
+  .center-form { display: flex; justify-content: center; margin-top: 22px; }
+  .center-form :global(.waitlist) { display: flex; flex-direction: column; align-items: center; }
+  @media (max-width: 900px) {
+    .hero-grid, .native-grid { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .hero { padding-top: 40px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>

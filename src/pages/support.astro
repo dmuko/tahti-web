@@ -1,0 +1,56 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../site";
+
+const faq = [
+  {
+    q: "What do I need to run Tahti?",
+    a: "A Mac with macOS 26 or later, or an iPhone or iPad with iOS or iPadOS 26 or later. One subscription will cover all your devices.",
+  },
+  {
+    q: "Where is my data?",
+    a: "On your devices, and synced through your own iCloud by default. If you move to Tahti Cloud in Settings › Sync, it is stored on Tahti's servers in Frankfurt, Germany, instead. The privacy policy has the details.",
+  },
+  {
+    q: "Should I use iCloud or Tahti Cloud?",
+    a: "iCloud is private and needs nothing extra. Tahti Cloud adds things iCloud can't do: AI agents can reach your plan when your Mac is off, and Google calendars and timeboxes keep working without a Mac running. You can move back to iCloud at any time.",
+  },
+  {
+    q: "How do I connect Claude?",
+    a: `On a Mac using Tahti Cloud, open Settings › MCP and copy the address (${site.cloudMCP}). In Claude, open Settings › Connectors, choose Add custom connector and paste it, then sign in with your Apple Account and choose what Claude may do. On a Mac, Claude Code and Claude Desktop can also use the local MCP server in Settings › MCP.`,
+  },
+  {
+    q: "Tahti used to be called dmulife. Do I need to do anything?",
+    a: "No. Your data, sync and sign-ins carried over. Old dmulife:// links and Claude connectors still work. If you used the Claude Code plugin, reinstall it once as tahti@tahti.",
+  },
+  {
+    q: "How do I delete my data?",
+    a: "Settings › Sync › Delete Tahti Cloud Account deletes your Tahti Cloud account and everything in it. Disconnecting an account in Settings › Accounts removes its data and access. Deleting the app removes what's on your device.",
+  },
+];
+---
+<Base title="Support" description="Help with Tahti: common questions and how to reach us.">
+  <article class="narrow prose">
+    <h1>Support</h1>
+    <p class="meta">We read every message. Write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+
+    <h2>Common questions</h2>
+    {faq.map((item) => (
+      <section class="qa">
+        <h3>{item.q}</h3>
+        <p>{item.a}</p>
+      </section>
+    ))}
+
+    <h2>Report a problem</h2>
+    <p>
+      Email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> with what happened, what you expected, your
+      device and its system version, and Tahti's version (in <em>About Tahti</em>). On TestFlight, you can also send
+      feedback with a screenshot straight from the app.
+    </p>
+  </article>
+</Base>
+<style>
+  .qa h3 { margin-bottom: 6px; }
+  .qa p { margin-top: 0; color: var(--muted); }
+</style>

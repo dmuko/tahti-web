@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../site";
+---
+<Base title="Terms" description="The terms for using Tahti and Tahti Cloud.">
+  <article class="narrow prose">
+    <h1>Terms of Use</h1>
+    <p class="meta">Tahti · Last updated December 5, 2026</p>
+
+    <p>
+      These terms cover the Tahti apps for Mac, iPhone and iPad and Tahti Cloud, Tahti's optional sync and agent service.
+      Tahti is made by dmuko, a software company in Finland ("we"). By using Tahti you agree to these terms.
+    </p>
+
+    <h2>The apps</h2>
+    <p>
+      Apps you get from the App Store are licensed to you under Apple's
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Licensed Application End User License Agreement</a>,
+      together with these terms. Beta versions from TestFlight are for testing: they can change, have bugs and stop working
+      when a test ends. Keep your own backups of anything important while you test.
+    </p>
+
+    <h2>Your content</h2>
+    <p>
+      Your tasks, notes, plans and everything else you put into Tahti stay yours. We only handle them to run the service for
+      you, as the <a href="/privacy">privacy policy</a> describes. We don't sell them, show ads with them or use them to train
+      AI models.
+    </p>
+
+    <h2>Tahti Cloud</h2>
+    <ul>
+      <li>You sign in with your Apple Account and are responsible for what happens under your account, including the AI agents and apps you connect and the access you give them.</li>
+      <li>Don't use Tahti Cloud to break the law, to attack or overload the service, or to get at other people's data. Usage limits apply to keep the service fair and running.</li>
+      <li>We work to keep Tahti Cloud available and your data safe, but we can't promise it never goes down. The apps keep working on your devices when it doesn't answer, and sync once it's back.</li>
+      <li>You can delete your Tahti Cloud account at any time in <em>Settings › Sync</em>. We may close accounts that break these terms, and if we ever have to end the service, we'll tell you in advance and give you time to move your data back to iCloud.</li>
+    </ul>
+
+    <h2>Connected services</h2>
+    <p>
+      When you connect Google, Apple, Anthropic or an AI agent, your use of that service is under its own terms. Tahti only
+      does what you ask with the access you give it.
+    </p>
+
+    <h2>Liability</h2>
+    <p>
+      Tahti is provided as it is. To the extent the law allows, we aren't liable for indirect or consequential losses, such as
+      a missed meeting or lost data, and our total liability is limited to what you paid for Tahti in the twelve months before
+      the claim. Nothing in these terms limits rights you have as a consumer under the law.
+    </p>
+
+    <h2>Changes and law</h2>
+    <p>
+      If these terms change, we publish the new version here with a new date, and tell you in the app or by email when the
+      change matters. These terms are governed by the laws of Finland. If you live in the EU, you also keep the protection of
+      your own country's consumer law.
+    </p>
+
+    <h2>Contact</h2>
+    <p>Questions about these terms: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+  </article>
+</Base>

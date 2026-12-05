@@ -1,0 +1,77 @@
+---
+// A drawn picture of Tahti's week board and day timeline, until real screenshots replace it.
+const days = [
+  { name: "Mon 8", tasks: [["Review Q1 roadmap", "45m", "work"], ["Reply to Anna", "10m", "mail"]] },
+  { name: "Tue 9", tasks: [["Draft launch post", "1h 30m", "work", true], ["Dentist", "1h", "life"], ["Plan week", "15m", "ritual"]], today: true },
+  { name: "Wed 10", tasks: [["Interview prep", "30m", "work"], ["Design review", "1h", "work"], ["Pay rent", "5m", "life"]] },
+];
+const hours = ["9", "10", "11", "12", "13"];
+---
+<div class="mock" aria-hidden="true">
+  <div class="chrome"><span></span><span></span><span></span><b>Plan · Week 50</b></div>
+  <div class="body">
+    <div class="board">
+      {days.map((day) => (
+        <div class:list={["col", { today: day.today }]}>
+          <div class="day">{day.name}</div>
+          {day.tasks.map(([title, est, kind, now]) => (
+            <div class:list={["card", kind, { now }]}>
+              <i></i><span>{title}</span><em>{est}</em>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+    <div class="timeline">
+      <div class="day">Today</div>
+      {hours.map((h) => <div class="hour"><small>{h}</small></div>)}
+      <div class="block meeting" style="top: 52px; height: 34px;">Standup</div>
+      <div class="block timebox" style="top: 96px; height: 70px;">Draft launch post</div>
+      <div class="block life" style="top: 196px; height: 48px;">Dentist</div>
+      <div class="nowline" style="top: 128px;"></div>
+    </div>
+  </div>
+</div>
+<style>
+  .mock {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .chrome { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .chrome span { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+  .chrome b { margin-left: 10px; font-weight: 600; }
+  .body { display: grid; grid-template-columns: 1fr 168px; }
+  .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 14px; }
+  .day { font-weight: 600; color: var(--muted); margin-bottom: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .col.today .day { color: var(--accent); }
+  .card {
+    display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: start;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 9px; margin-bottom: 8px;
+  }
+  .card i { width: 12px; height: 12px; border: 1.5px solid var(--muted); border-radius: 50%; margin-top: 2px; grid-row: span 2; }
+  .card span { font-weight: 500; }
+  .card em { font-style: normal; color: var(--muted); font-size: 12px; }
+  .card.now { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .card.life i { border-color: #46a758; }
+  .card.ritual i { border-color: var(--accent); }
+  .timeline { position: relative; border-left: 1px solid var(--line); padding: 14px 12px 14px 12px; }
+  .hour { height: 50px; border-top: 1px dashed var(--line); position: relative; }
+  .hour small { position: absolute; top: -9px; left: 0; background: var(--surface); padding-right: 4px; color: var(--muted); font-size: 11px; }
+  .block { position: absolute; left: 34px; right: 10px; border-radius: 8px; padding: 5px 8px; font-weight: 500; font-size: 12px; overflow: hidden; }
+  .block.meeting { background: color-mix(in srgb, #3e63dd 16%, var(--surface)); border-left: 3px solid #3e63dd; }
+  .block.timebox { background: color-mix(in srgb, var(--coral) 22%, var(--surface)); border-left: 3px solid var(--accent); }
+  .block.life { background: color-mix(in srgb, #46a758 16%, var(--surface)); border-left: 3px solid #46a758; }
+  .nowline { position: absolute; left: 26px; right: 6px; height: 2px; background: var(--accent); }
+  .nowline::before { content: ""; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  @media (max-width: 760px) {
+    .body { grid-template-columns: 1fr; }
+    .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .timeline { display: none; }
+  }
+</style>
