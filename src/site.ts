@@ -1,5 +1,6 @@
-// Settings the pages share. The waitlist provider isn't chosen yet (KLU-287): until `waitlist.action`
-// is set, the form opens an email to `contactEmail` instead of posting.
+// Settings the pages share. The waitlist is MailerLite's embedded form "tahti.today waitlist", which
+// adds people to the group "Tahti waitlist" with double opt-in (KLU-287). Without `waitlist.action`
+// the button opens an email to `contactEmail` instead.
 export const site = {
   name: "Tahti",
   tagline: "Decide your day before it decides you.",
@@ -8,9 +9,9 @@ export const site = {
   contactEmail: "hello@tahti.today",
   cloudMCP: "https://tahti.dmuko.app/mcp",
   waitlist: {
-    // The provider's form endpoint, e.g. a MailerLite or Buttondown form URL; empty until chosen.
-    action: "",
-    // The name the provider expects for the email field.
-    emailField: "email",
+    // MailerLite's subscribe endpoint for the form (account 2848374, form 206018879559829439).
+    action: "https://assets.mailerlite.com/jsonp/2848374/forms/206018879559829439/subscribe",
+    // The name MailerLite expects for the email field.
+    emailField: "fields[email]",
   },
 } as const;

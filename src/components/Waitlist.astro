@@ -3,27 +3,68 @@ import { site } from "../site";
 
 interface Props {
   id?: string;
-  compact?: boolean;
 }
-const { id, compact = false } = Astro.props;
+const { id = "waitlist" } = Astro.props;
 const configured = site.waitlist.action.length > 0;
 const mailto = `mailto:${site.contactEmail}?subject=${encodeURIComponent("Tahti beta waitlist")}&body=${encodeURIComponent("Please add me to the Tahti beta waitlist.")}`;
 ---
-<div class:list={["waitlist", { compact }]} id={id}>
+<div class="waitlist" id={id}>
   {configured ? (
-    <form action={site.waitlist.action} method="post" target="_blank">
-      <label class="visually-hidden" for={`${id ?? "w"}-email`}>Email address</label>
-      <input id={`${id ?? "w"}-email`} type="email" name={site.waitlist.emailField} required placeholder="you@example.com" autocomplete="email" />
+    <form class="waitlist-form" action={site.waitlist.action} method="post" novalidate>
+      <label class="visually-hidden" for={`${id}-email`}>Email address</label>
+      <input id={`${id}-email`} type="email" name={site.waitlist.emailField} required placeholder="you@example.com" autocomplete="email" />
+      <input type="hidden" name="ml-submit" value="1" />
+      <input type="hidden" name="anticsrf" value="true" />
       <button class="button" type="submit">Join the waitlist</button>
     </form>
   ) : (
     <a class="button" href={mailto}>Join the waitlist</a>
   )}
+  <p class="status" role="status" aria-live="polite" hidden></p>
   <p class="fine">Beta invites and the launch, a few emails at most. Unsubscribe anytime. See the <a href="/privacy">privacy policy</a>.</p>
 </div>
+
+<script>
+  // Sends the form to MailerLite without leaving the page, and says what happens next.
+  for (const form of document.querySelectorAll<HTMLFormElement>(".waitlist-form")) {
+    const box = form.closest(".waitlist")!;
+    const status = box.querySelector<HTMLParagraphElement>(".status")!;
+    const button = form.querySelector<HTMLButtonElement>("button")!;
+    const say = (text: string, kind: "ok" | "error") => {
+      status.textContent = text;
+      status.dataset.kind = kind;
+      status.hidden = false;
+    };
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const email = form.querySelector<HTMLInputElement>('input[type="email"]')!;
+      if (!email.value.includes("@")) {
+        say("Please enter your email address.", "error");
+        email.focus();
+        return;
+      }
+      button.disabled = true;
+      try {
+        const response = await fetch(form.action, { method: "POST", body: new FormData(form) });
+        const result = await response.json().catch(() => ({}));
+        if (response.ok && result.success) {
+          form.hidden = true;
+          say("Almost there: check your inbox and confirm your email to join the waitlist.", "ok");
+        } else {
+          say(result?.errors?.fields?.email?.[0] ?? "That didn't work. Please try again in a moment.", "error");
+        }
+      } catch {
+        say("That didn't work. Check your connection and try again.", "error");
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>
+
 <style>
   .waitlist form { display: flex; gap: 10px; max-width: 460px; }
-  .waitlist input {
+  .waitlist input[type="email"] {
     flex: 1; min-width: 0;
     font: inherit; color: var(--text);
     background: var(--surface);
@@ -31,8 +72,11 @@ const mailto = `mailto:${site.contactEmail}?subject=${encodeURIComponent("Tahti 
     border-radius: 999px;
     padding: 11px 18px;
   }
+  .button[disabled] { opacity: 0.6; cursor: progress; }
+  .status { margin: 12px 0 0; font-weight: 500; }
+  .status[data-kind="ok"] { color: var(--text); background: var(--soft); border-radius: 12px; padding: 10px 14px; }
+  .status[data-kind="error"] { color: var(--accent); }
   .fine { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
-  .compact .fine { display: none; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media (max-width: 480px) { .waitlist form { flex-direction: column; } }
 </style>
