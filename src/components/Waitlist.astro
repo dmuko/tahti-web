@@ -51,7 +51,7 @@ const mailto = `mailto:${site.contactEmail}?subject=${encodeURIComponent("Tahti 
           form.hidden = true;
           say("Almost there: check your inbox and confirm your email to join the waitlist.", "ok");
         } else {
-          say(result?.errors?.fields?.email?.[0] ?? "That didn't work. Please try again in a moment.", "error");
+          say(result?.errors?.fields?.email?.[0] ?? result?.message ?? "That didn't work. Please try again in a moment.", "error");
         }
       } catch {
         say("That didn't work. Check your connection and try again.", "error");
