@@ -9,15 +9,15 @@ const faq = [
   },
   {
     q: "Where is my data?",
-    a: "On your devices, and synced through your own iCloud by default. If you move to Tahti Cloud in Settings › Sync, it is stored on Tahti's servers in Frankfurt, Germany, instead. The privacy policy has the details.",
+    a: "On your devices and on Tahti Cloud, Tahti's own sync service, which runs on servers in Frankfurt, Germany. The privacy policy has the details.",
   },
   {
-    q: "Should I use iCloud or Tahti Cloud?",
-    a: "iCloud is private and needs nothing extra. Tahti Cloud adds things iCloud can't do: AI agents can reach your plan when your Mac is off, and Google calendars and timeboxes keep working without a Mac running. You can move back to iCloud at any time.",
+    q: "Why do I need a Tahti Cloud account?",
+    a: "It keeps your devices in sync, lets the AI agents you connect reach your plan when your Mac is off, and keeps Google calendars and timeboxes working without a Mac running. You sign in with your Apple Account, and the apps keep working offline. Tahti no longer syncs through iCloud.",
   },
   {
     q: "How do I connect Claude?",
-    a: `On a Mac using Tahti Cloud, open Settings › MCP and copy the address (${site.cloudMCP}). In Claude, open Settings › Connectors, choose Add custom connector and paste it, then sign in with your Apple Account and choose what Claude may do. On a Mac, Claude Code and Claude Desktop can also use the local MCP server in Settings › MCP.`,
+    a: `On a Mac, open Settings › MCP and copy the address (${site.cloudMCP}). In Claude, open Settings › Connectors, choose Add custom connector and paste it, then sign in with your Apple Account and choose what Claude may do. On a Mac, Claude Code and Claude Desktop can also use the local MCP server in Settings › MCP.`,
   },
   {
     q: "Tahti used to be called dmulife. Do I need to do anything?",
@@ -25,7 +25,7 @@ const faq = [
   },
   {
     q: "How do I delete my data?",
-    a: "Settings › Sync › Delete Tahti Cloud Account deletes your Tahti Cloud account and everything in it. Disconnecting an account in Settings › Accounts removes its data and access. Deleting the app removes what's on your device.",
+    a: "Settings › Sync › Delete Tahti Cloud Account deletes your Tahti Cloud account and everything in it, and clears the device you do it on. Disconnecting an account in Settings › Accounts removes its data and access. Signing out in Settings › Sync clears a device and keeps your data on Tahti Cloud.",
   },
 ];
 ---

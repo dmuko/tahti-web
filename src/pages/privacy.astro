@@ -5,16 +5,16 @@ import { site } from "../site";
 <Base title="Privacy Policy" description="What data Tahti handles, where it is stored and who it goes to.">
   <article class="narrow prose">
     <h1>Privacy Policy</h1>
-    <p class="meta">Tahti · Last updated December 8, 2026</p>
+    <p class="meta">Tahti · Last updated December 30, 2026</p>
 
     <p>
       Tahti (formerly dmulife) is an app for Mac, iPhone and iPad for tasks, calendar and daily planning. This policy
       explains what data the app and this website handle and where it goes.
     </p>
     <p class="note">
-      <strong>In short:</strong> by default your data stays on your devices and in your own iCloud. If you choose Tahti
-      Cloud, Tahti's own sync service, your data is also stored on Tahti's servers in the EU. Tahti collects no analytics,
-      and never sells or shares your data.
+      <strong>In short:</strong> your data is stored on your devices and on Tahti Cloud, Tahti's own sync service, on
+      servers in the EU. Tahti collects no analytics, never sells your data, and passes it on only to the services that
+      run Tahti and to the ones you connect or turn on yourself.
     </p>
 
     <h2>Who we are</h2>
@@ -26,19 +26,27 @@ import { site } from "../site";
     <h2>Where your data is stored</h2>
     <ul>
       <li><strong>On your devices.</strong> Tasks, projects, notes, calendar events, inbox items and settings are stored in the app's sandboxed container on your Mac, iPhone and iPad.</li>
-      <li><strong>In your iCloud account</strong>, by default. Your tasks, projects, tags, notes, plans and settings sync between your devices through your own private iCloud database (Apple CloudKit). We cannot access it. Calendar events and email data are not synced through iCloud.</li>
-      <li><strong>On Tahti Cloud</strong>, if you choose it in <em>Settings › Sync</em> instead of iCloud. See below.</li>
-      <li><strong>In your Keychain.</strong> Sign-in tokens for accounts connected on a device, your Tahti Cloud sign-in and your Anthropic API key are kept in that device's Keychain.</li>
+      <li><strong>On Tahti Cloud</strong>, which keeps your devices in sync. See below.</li>
+      <li><strong>In your Keychain.</strong> Sign-in tokens for accounts connected on a device, your Tahti Cloud sign-in and your AI services' API keys are kept in that device's Keychain.</li>
     </ul>
+    <p>
+      Versions of Tahti from before December 15, 2026 could sync through your own iCloud instead. Current versions don't use
+      iCloud for syncing, but a copy an earlier version made can still be in your iCloud account until you remove it (see
+      Deleting your data).
+    </p>
 
     <h2>Tahti Cloud</h2>
-    <p>Tahti Cloud is optional. You sign in to it with your Apple Account. It stores:</p>
+    <p>Using Tahti needs a Tahti Cloud account, which you sign in to with your Apple Account. Tahti Cloud stores:</p>
     <ul>
       <li><strong>Your account:</strong> the identifier Apple gives Tahti for your Apple Account, and Apple's sign-in token for it, encrypted, which is used only to end the link with Apple when you delete the account.</li>
-      <li><strong>Your synced data:</strong> the tasks, projects, tags, plans, notes and settings that would otherwise sync through iCloud.</li>
-      <li><strong>Your devices:</strong> each device's name, platform and app version, your time zone, and on iPhones and iPads the token Apple uses to deliver silent notifications that start a sync.</li>
+      <li><strong>Your synced data:</strong> your tasks and their comments, projects, tags, plans, notes, suggestions waiting in your inbox, connected accounts and calendar choices, and settings.</li>
+      <li><strong>Your devices:</strong> each device's name, platform and app version, your time zone, and on iPhones and iPads the token Apple uses to deliver notifications. What a notification about an agent's work or a task assigned to you says is encrypted so that only your device can open it.</li>
+      <li><strong>Teams</strong>, if you belong to one: the team's members and roles, its shared projects, tasks and pages, and the display name you set, which your teammates and people you invite can see. Your own tasks, notes and day planning are not shared with the team.</li>
+      <li><strong>Activity history, for 90 days:</strong> what was changed, when, and by which device or agent, with a short summary.</li>
       <li><strong>Agent access</strong>, if you use it: access tokens you create for AI agents (kept only as fingerprints), and the apps you connect by signing in, such as Claude, with the access you allowed. An agent you connect reads and changes your plan only as you allow, and what it reads goes to that agent's provider under your agreement with them.</li>
-      <li><strong>Google calendars</strong>, only for Google accounts you choose to sync on Tahti Cloud (see below).</li>
+      <li><strong>Google calendars</strong>, for the Google accounts connected through Tahti Cloud (see below).</li>
+      <li><strong>Webhooks</strong>, if you set them up: the addresses you give, with their secrets encrypted, and a record of each delivery for 14 days. Tahti Cloud sends the events you choose to those addresses.</li>
+      <li><strong>Search by meaning</strong>, if you turn it on: search data made from your notes. Tahti's own language model makes it on the same servers in Frankfurt, and the text is not sent to any AI provider. A team's owners and admins decide on it for the team's pages. Turning it off deletes the search data.</li>
       <li><strong>Deleted notes, for 30 days:</strong> when a note is deleted on Tahti Cloud, from one of your devices or by an agent, Tahti Cloud keeps its last version for 30 days so it can be restored, and then deletes it for good. A deleted page of a team's knowledge base or project can be seen and restored by the members who reach it, members who joined since included.</li>
     </ul>
     <p>
@@ -53,12 +61,12 @@ import { site } from "../site";
       <li><strong>Google Calendar</strong> (read calendars, create and edit events), to show your events next to your tasks and to let you create, move and edit events from the app.</li>
     </ul>
     <p>
-      Google data goes directly between your device and Google, with one exception you choose yourself: <em>Sync on Tahti
-      Cloud</em> in <em>Settings › Accounts</em> on a Mac using Tahti Cloud. For that account, you sign in to Google again and
-      allow Tahti Cloud access to your calendars. Tahti Cloud then keeps Google's sign-in token for the account, encrypted,
-      and the events of its calendars that are turned on in Tahti, from four weeks back to twelve weeks ahead. It uses them to
-      show your calendar to the agents you connect, to count meetings in your free time, and to write your timeboxes to your
-      calendar when no Mac is running.
+      A Google account you add in Tahti is connected through Tahti Cloud. Tahti Cloud keeps Google's sign-in token for the
+      account, encrypted, and the events of its calendars that are turned on in Tahti, from four weeks back to twelve weeks
+      ahead. It uses them to show your calendar on your devices and to the agents you connect, to count meetings in your free
+      time, and to write the events and timeboxes you or your agents make to your calendar. An account connected on a device
+      before this goes directly between that device and Google, until you choose <em>Sync on Tahti Cloud</em> for it in
+      <em>Settings › Accounts</em>.
     </p>
     <p>
       Google data is not used for advertising or to train AI models. Tahti's use and transfer of information received from
@@ -72,7 +80,7 @@ import { site } from "../site";
       through the AI agents you connect instead. If they are turned on, the following applies.
     </p>
     <ul>
-      <li><strong>Gmail</strong> (read and modify), only for accounts where you turn it on. Tahti reads the metadata of threads in the labels you choose (sender, subject, snippet) to show them in its inbox. It reads a thread's messages only when you open a preview, keeps them in memory while the app runs, and never stores or syncs message bodies. The changes it makes are the ones you ask for: unstarring, archiving and marking as read. Gmail data never reaches Tahti Cloud.</li>
+      <li><strong>Gmail</strong> (read and modify), only for accounts where you turn it on. Tahti reads the metadata of threads in the labels you choose (sender, subject, snippet) to show them in its inbox. It reads a thread's messages only when you open a preview, keeps them in memory while the app runs, and never stores or syncs message bodies. The changes it makes are the ones you ask for: unstarring, archiving and marking as read. Gmail data does not go through Tahti Cloud, but a task you make from a message syncs like your other tasks, with its link to the message.</li>
       <li><strong>Slack:</strong> Tahti finds messages that mention you, messages you have marked with your chosen emoji, and unread direct messages, so you can turn them into tasks. It reads a message's conversation only when you open a preview and keeps it in memory while the app runs. It never posts messages or marks anything as read; the only change it makes is removing your emoji when the task is done.</li>
     </ul>
 
@@ -80,16 +88,22 @@ import { site } from "../site";
     <p>
       If you connect iCloud calendars or iCloud Mail, Tahti reads and edits them through Apple's services with an
       app-specific password you create. If you allow access to Reminders, Tahti shows your reminders in its inbox and keeps
-      linked ones in step. In each case the data goes directly between your device and Apple, never through Tahti Cloud.
+      linked ones in step. In each case the data goes directly between your device and Apple, not through Tahti Cloud. A
+      task or note you make from a message, a reminder or an event syncs through Tahti Cloud like your others.
     </p>
 
     <h2>Optional AI assistance</h2>
     <p>
-      AI features are off by default. They work only after you add your own Anthropic API key and turn on a feature. When a
-      feature runs, Tahti sends only the data that feature needs directly to Anthropic's API under your key. For example,
-      day planning sends your open tasks and busy times. Anthropic handles this data under its
+      AI features are off by default. They work only after you add your own API key and turn on a feature. When a feature
+      runs, Tahti sends only the data that feature needs from your device directly to Anthropic's API under your key. For
+      example, day planning sends your open tasks and busy times. Anthropic handles this data under its
       <a href="https://www.anthropic.com/legal/commercial-terms">commercial terms</a> and
       <a href="https://www.anthropic.com/legal/privacy">privacy policy</a>. Your data is not used to train AI models.
+    </p>
+    <p>
+      You can choose to have your inbox sorted by TypeSafe's Jev instead, with your own TypeSafe API key. Tahti then sends
+      TypeSafe each item's subject, sender, source, conversation name, excerpt and age, and the names of your active projects
+      and their milestones. TypeSafe handles this data under its <a href="https://docs.typesafe.ai/legal">terms</a>.
     </p>
 
     <h2>This website and the waitlist</h2>
@@ -103,17 +117,17 @@ import { site } from "../site";
     <h2>What Tahti does not do</h2>
     <ul>
       <li>No analytics, tracking or advertising.</li>
-      <li>No selling or sharing of your data with third parties.</li>
+      <li>No selling of your data, and no sharing it beyond the services listed below and the ones you connect.</li>
       <li>No training of AI models on your data.</li>
-      <li>Without Tahti Cloud, nothing you do in the app reaches us.</li>
     </ul>
 
     <h2>Who handles data for us</h2>
     <ul>
-      <li><strong>Apple</strong>: iCloud sync, Sign in with Apple and notifications.</li>
+      <li><strong>Apple</strong>: Sign in with Apple and notifications, and iCloud calendars and mail if you connect them.</li>
       <li><strong>Fly.io</strong>: hosting for Tahti Cloud, in Frankfurt, Germany.</li>
       <li><strong>Google</strong>: only for Google accounts you connect.</li>
       <li><strong>Anthropic</strong>: only for AI features you turn on, under your own API key.</li>
+      <li><strong>TypeSafe</strong>: only if you choose Jev to sort your inbox, under your own API key.</li>
       <li><strong>GitHub</strong>: hosting for this website.</li>
       <li><strong>MailerLite</strong>: the waitlist and its emails.</li>
     </ul>
@@ -127,9 +141,12 @@ import { site } from "../site";
     </p>
     <p>
       <em>Delete Tahti Cloud Account</em> in <em>Settings › Sync</em> deletes your account and all its data from Tahti Cloud,
-      deleted notes kept for restoring included, and ends its access to Apple and Google. A note you delete on Tahti Cloud is
-      kept for 30 days so it can be restored, then deleted for good. Deleting the app removes local data, and data synced to iCloud can be removed
-      in <em>System Settings › Apple Account › iCloud › Manage storage</em>.
+      deleted notes kept for restoring included, ends its access to Apple and Google, and removes Tahti's data from the device
+      you delete it on. Your other devices ask you to clear theirs. A team you are the only owner of is deleted too, after you
+      confirm it; other teams keep their shared data. Copies in our database backups go when those backups expire. A note you delete on Tahti Cloud is
+      kept for 30 days so it can be restored, then deleted for good. <em>Sign Out</em> in <em>Settings › Sync</em> removes
+      Tahti's data from that device and keeps it on Tahti Cloud. Data an earlier version synced to iCloud can be removed in
+      <em>System Settings › Apple Account › iCloud › Manage storage</em>.
     </p>
     <p>
       You can ask us for a copy of the data Tahti Cloud holds about you, or to correct or delete it, at
